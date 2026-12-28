@@ -42,7 +42,7 @@ def next(
     start = datetime.now() if not after else datetime.strptime(after, "%Y-%m-%d %H:%M")
     try:
         runs = upcoming(expression, start, count)
-    except CronParseError as exc:
+    except ValueError as exc:  # CronParseError, or an expression that never runs
         console.print(f"[red]invalid cron:[/] {exc}")
         raise typer.Exit(code=1) from exc
 
